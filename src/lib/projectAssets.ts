@@ -140,6 +140,42 @@ export function getAllProjectMediaMap(): Record<ProjectSlug, ProjectMediaItem[]>
   };
 }
 
+export interface HeroSlide {
+  id: string;
+  desktop: string;
+  tablet: string;
+  mobile: string;
+  alt: string;
+}
+
+export function getHeroSlides(): HeroSlide[] {
+  const desktopDir = path.join(process.cwd(), 'public', 'Hero Images', 'desktop');
+  if (!fs.existsSync(desktopDir)) {
+    return [];
+  }
+
+  try {
+    const files = fs
+      .readdirSync(desktopDir, { withFileTypes: true })
+      .filter((d) => d.isFile() && IMAGE_EXTENSIONS.has(path.extname(d.name).toLowerCase()))
+      .map((d) => d.name)
+      .sort((a, b) => a.localeCompare(b));
+
+    return files.map((file, idx) => {
+      const encoded = encodeURIComponent(file);
+      return {
+        id: `hero-slide-${idx + 1}`,
+        desktop: `/Hero%20Images/desktop/${encoded}`,
+        tablet: `/Hero%20Images/tablet/${encoded}`,
+        mobile: `/Hero%20Images/mobile/${encoded}`,
+        alt: `ZM Associates — Featured Real Estate Highlight ${idx + 1}`,
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
 export function getAllGalleryItems(): GalleryItem[] {
   const discovered: GalleryItem[] = [];
 

@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Space } from 'antd';
 import {
   FacebookOutlined,
   InstagramOutlined,
@@ -35,6 +34,10 @@ export default function SocialLinksBar({
   variant = 'boxed',
   includeWhatsApp = true,
 }: SocialLinksBarProps) {
+  const tileSize = variant === 'compact' ? 24 : 34;
+  const iconSize = variant === 'compact' ? 13 : 16;
+  const radius = variant === 'compact' ? 6 : 8;
+
   const items = [
     ...(includeWhatsApp
       ? [
@@ -42,7 +45,8 @@ export default function SocialLinksBar({
             key: 'whatsapp',
             label: 'WhatsApp',
             url: siteConfig.socialLinks.whatsapp,
-            icon: <WhatsAppOutlined />,
+            background: '#25D366',
+            icon: <WhatsAppOutlined style={{ fontSize: iconSize }} />,
           },
         ]
       : []),
@@ -50,61 +54,49 @@ export default function SocialLinksBar({
       key: 'facebook',
       label: 'Facebook',
       url: siteConfig.socialLinks.facebook,
-      icon: <FacebookOutlined />,
-    },
-    {
-      key: 'instagram',
-      label: 'Instagram',
-      url: siteConfig.socialLinks.instagram,
-      icon: <InstagramOutlined />,
+      background: '#1877F2',
+      icon: <FacebookOutlined style={{ fontSize: iconSize }} />,
     },
     {
       key: 'tiktok',
       label: 'TikTok',
       url: siteConfig.socialLinks.tiktok,
-      icon: <TikTokSvgIcon size={variant === 'compact' ? 13 : 14} />,
+      background: '#000000',
+      icon: <TikTokSvgIcon size={iconSize} />,
     },
     {
       key: 'linkedin',
       label: 'LinkedIn',
       url: siteConfig.socialLinks.linkedin,
-      icon: <LinkedinOutlined />,
+      background: '#0A66C2',
+      icon: <LinkedinOutlined style={{ fontSize: iconSize }} />,
+    },
+    {
+      key: 'instagram',
+      label: 'Instagram',
+      url: siteConfig.socialLinks.instagram,
+      background:
+        'linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%)',
+      icon: <InstagramOutlined style={{ fontSize: iconSize }} />,
     },
     {
       key: 'youtube',
       label: 'YouTube',
       url: siteConfig.socialLinks.youtube,
-      icon: <YoutubeOutlined />,
+      background: '#FF0000',
+      icon: <YoutubeOutlined style={{ fontSize: iconSize }} />,
     },
   ].filter((item) => Boolean(item.url));
 
-  if (variant === 'compact') {
-    return (
-      <Space size={12}>
-        {items.map((item) => (
-          <a
-            key={item.key}
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={item.label}
-            title={item.label}
-            style={{
-              color: '#475569',
-              fontSize: 13.5,
-              display: 'inline-flex',
-              alignItems: 'center',
-            }}
-          >
-            {item.icon}
-          </a>
-        ))}
-      </Space>
-    );
-  }
-
   return (
-    <Space size={8} wrap>
+    <div
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: variant === 'compact' ? 6 : 8,
+        flexWrap: 'nowrap',
+      }}
+    >
       {items.map((item) => (
         <a
           key={item.key}
@@ -114,21 +106,21 @@ export default function SocialLinksBar({
           aria-label={item.label}
           title={item.label}
           style={{
-            width: 34,
-            height: 34,
-            borderRadius: 6,
-            border: '1px solid #E2E8F0',
-            backgroundColor: '#FAF9F6',
+            width: tileSize,
+            height: tileSize,
+            borderRadius: radius,
+            background: item.background,
+            color: '#FFFFFF',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#1E293B',
-            fontSize: 15,
+            flexShrink: 0,
+            transition: 'transform 0.16s ease, opacity 0.16s ease',
           }}
         >
           {item.icon}
         </a>
       ))}
-    </Space>
+    </div>
   );
 }

@@ -75,39 +75,26 @@ export default function ContactView() {
         style={{
           backgroundColor: '#FFFFFF',
           borderBottom: '1px solid #E2E8F0',
-          padding: '56px 0 44px',
+          padding: '40px 0 32px',
         }}
       >
         <div className="zm-container">
-          <div className="zm-overline" style={{ marginBottom: 12 }}>
+          <div className="zm-overline" style={{ marginBottom: 8 }}>
             Contact ZM Associates
           </div>
           <h1
             className="zm-serif"
             style={{
-              fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+              fontSize: 'clamp(1.75rem, 3vw, 2.4rem)',
               fontWeight: 600,
               color: '#1E293B',
-              margin: '0 0 14px',
+              margin: '0 0 6px',
             }}
           >
-            Visit Our DHA Lahore Office or Reach Us Directly
+            Visit Our DHA Lahore Office or Message Directly
           </h1>
-          <p
-            style={{
-              fontSize: 16,
-              color: '#475569',
-              lineHeight: 1.75,
-              maxWidth: 740,
-              margin: 0,
-            }}
-          >
-            Connect directly with Chief Executive{' '}
-            <strong style={{ color: '#1E293B', fontWeight: 600 }}>
-              {siteConfig.chiefExecutive.name}
-            </strong>{' '}
-            for verified DHA Lahore listings, MGH Pakistan plot files, Nova Homes
-            installment plans, and Inmol Housing Society inquiries.
+          <p style={{ fontSize: 15, color: '#64748B', margin: 0 }}>
+            {siteConfig.contact.officeAddress} • {siteConfig.contact.primaryMobileDisplay}
           </p>
         </div>
       </section>

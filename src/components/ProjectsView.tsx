@@ -44,19 +44,14 @@ const paymentColumns: ColumnsType<PaymentPlanRow> = [
     render: (text: string) => <strong style={{ color: '#1E293B' }}>{text}</strong>,
   },
   {
-    title: 'Plot / Unit Size',
+    title: 'Size',
     dataIndex: 'size',
     key: 'size',
   },
   {
-    title: 'Plan Structure',
+    title: 'Plan',
     dataIndex: 'planDuration',
     key: 'planDuration',
-  },
-  {
-    title: 'Booking & Pricing',
-    dataIndex: 'bookingInfo',
-    key: 'bookingInfo',
   },
   {
     title: 'Schedule',
@@ -84,52 +79,36 @@ const paymentColumns: ColumnsType<PaymentPlanRow> = [
 
 export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-
   const activeMedia = activeProject ? projectMediaMap[activeProject.slug] || [] : [];
 
   return (
     <div>
-      {/* Page Header */}
+      {/* Compact Header */}
       <section
         style={{
           backgroundColor: '#FFFFFF',
           borderBottom: '1px solid #E2E8F0',
-          padding: '56px 0 44px',
+          padding: '40px 0 32px',
         }}
       >
         <div className="zm-container">
-          <div className="zm-overline" style={{ marginBottom: 12 }}>
+          <div className="zm-overline" style={{ marginBottom: 8 }}>
             Project Showcase
           </div>
           <h1
             className="zm-serif"
             style={{
-              fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+              fontSize: 'clamp(1.75rem, 3vw, 2.4rem)',
               fontWeight: 600,
               color: '#1E293B',
-              margin: '0 0 14px',
+              margin: '0 0 16px',
             }}
           >
-            Featured Housing Societies &amp; Payment Plans
+            Housing Societies, Brochures &amp; Payment Plans
           </h1>
-          <p
-            style={{
-              fontSize: 16,
-              color: '#475569',
-              lineHeight: 1.75,
-              maxWidth: 740,
-              margin: '0 0 24px',
-            }}
-          >
-            Explore location connectivity, plot categories, amenities, official
-            brochures, and installment schedules for our featured projects across
-            Lahore and Mangla.
-          </p>
-
-          {/* Quick Jump Links */}
-          <Space wrap size={10}>
+          <Space wrap size={8}>
             {projects.map((p) => (
-              <Button key={p.slug} href={`#${p.slug}`}>
+              <Button key={p.slug} href={`#${p.slug}`} size="middle">
                 {p.shortName}
               </Button>
             ))}
@@ -137,10 +116,10 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
         </div>
       </section>
 
-      {/* Project Sections */}
-      <section className="zm-section zm-surface-alabaster">
+      {/* Visual Project Cards */}
+      <section className="zm-section-compact zm-surface-alabaster">
         <div className="zm-container">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
             {projects.map((project) => {
               const mediaList = projectMediaMap[project.slug] || [];
               const coverSrc = project.coverImage || mediaList[0]?.src;
@@ -152,86 +131,80 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
                   style={{ scrollMarginTop: 120 }}
                 >
                   <Card
-                    style={{
-                      borderColor: '#E2E8F0',
-                      backgroundColor: '#FFFFFF',
-                    }}
-                    styles={{ body: { padding: '28px 28px' } }}
+                    style={{ borderColor: '#E2E8F0', backgroundColor: '#FFFFFF' }}
+                    styles={{ body: { padding: 24 } }}
                   >
-                    <Row gutter={[32, 24]} align="top">
-                      {/* Left Visual / Brochure Preview */}
-                      <Col xs={24} lg={9}>
-                        {coverSrc ? (
-                          <div
-                            style={{
-                              borderRadius: 6,
-                              overflow: 'hidden',
-                              border: '1px solid #E2E8F0',
-                              backgroundColor: '#FAF9F6',
-                            }}
-                          >
-                            <Image
-                              src={coverSrc}
-                              alt={project.name}
-                              width="100%"
-                              height={250}
-                              style={{ objectFit: 'cover' }}
+                    <Row gutter={[28, 22]} align="top">
+                      {/* Left: Big Visual Photo + Thumbnail Lightbox */}
+                      <Col xs={24} lg={10}>
+                        <Image.PreviewGroup>
+                          {coverSrc ? (
+                            <div
+                              style={{
+                                borderRadius: 6,
+                                overflow: 'hidden',
+                                border: '1px solid #E2E8F0',
+                                backgroundColor: '#FAF9F6',
+                              }}
+                            >
+                              <Image
+                                src={coverSrc}
+                                alt={project.name}
+                                width="100%"
+                                height={260}
+                                style={{ objectFit: 'cover', display: 'block' }}
+                              />
+                            </div>
+                          ) : (
+                            <ArchitecturalPlaceholder
+                              title={project.name}
+                              subtitle={project.developer}
+                              folderHint={project.assetFolder}
+                              height={260}
                             />
-                          </div>
-                        ) : (
-                          <ArchitecturalPlaceholder
-                            title={project.name}
-                            subtitle={project.developer}
-                            folderHint={project.assetFolder}
-                            height={250}
-                          />
-                        )}
+                          )}
 
-                        {mediaList.length > 0 ? (
-                          <div style={{ marginTop: 12 }}>
-                            <Image.PreviewGroup>
-                              <Row gutter={[8, 8]}>
-                                {mediaList.slice(0, 4).map((item) => (
-                                  <Col key={item.src} span={6}>
-                                    <Image
-                                      src={item.src}
-                                      alt={item.title}
-                                      height={60}
-                                      width="100%"
-                                      style={{
-                                        objectFit: 'cover',
-                                        borderRadius: 4,
-                                        border: '1px solid #E2E8F0',
-                                      }}
-                                    />
-                                  </Col>
-                                ))}
-                              </Row>
-                            </Image.PreviewGroup>
-                          </div>
-                        ) : null}
+                          {mediaList.length > 0 ? (
+                            <Row gutter={[8, 8]} style={{ marginTop: 10 }}>
+                              {mediaList.slice(0, 4).map((item) => (
+                                <Col key={item.src} span={6}>
+                                  <Image
+                                    src={item.src}
+                                    alt={item.title}
+                                    height={64}
+                                    width="100%"
+                                    style={{
+                                      objectFit: 'cover',
+                                      borderRadius: 4,
+                                      border: '1px solid #E2E8F0',
+                                    }}
+                                  />
+                                </Col>
+                              ))}
+                            </Row>
+                          ) : null}
+                        </Image.PreviewGroup>
 
-                        <div style={{ marginTop: 16 }}>
-                          <Button
-                            block
-                            icon={<FileImageOutlined />}
-                            onClick={() => setActiveProject(project)}
-                          >
-                            Open Brochure &amp; Media Viewer ({mediaList.length})
-                          </Button>
-                        </div>
+                        <Button
+                          block
+                          style={{ marginTop: 12 }}
+                          icon={<FileImageOutlined />}
+                          onClick={() => setActiveProject(project)}
+                        >
+                          All Photos &amp; Brochures ({mediaList.length})
+                        </Button>
                       </Col>
 
-                      {/* Right Details */}
-                      <Col xs={24} lg={15}>
-                        <Space wrap size={8} style={{ marginBottom: 10 }}>
+                      {/* Right: Concise Scannable Specs */}
+                      <Col xs={24} lg={14}>
+                        <Space wrap size={6} style={{ marginBottom: 8 }}>
                           <Tag
                             style={{
                               margin: 0,
                               backgroundColor: '#F7F1E3',
                               borderColor: '#E6D8B8',
                               color: '#8A6B2D',
-                              fontWeight: 500,
+                              fontWeight: 600,
                             }}
                           >
                             {project.badge}
@@ -251,10 +224,10 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
                         <h2
                           className="zm-serif"
                           style={{
-                            fontSize: 'clamp(1.5rem, 2.4vw, 2rem)',
+                            fontSize: 'clamp(1.45rem, 2.3vw, 1.9rem)',
                             fontWeight: 600,
                             color: '#1E293B',
-                            margin: '0 0 8px',
+                            margin: '0 0 6px',
                           }}
                         >
                           {project.name}
@@ -263,56 +236,45 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
                         <div
                           style={{
                             display: 'flex',
-                            alignItems: 'flex-start',
-                            gap: 8,
-                            fontSize: 14,
+                            alignItems: 'center',
+                            gap: 6,
+                            fontSize: 13.5,
                             color: '#5C768D',
                             marginBottom: 14,
                             fontWeight: 500,
                           }}
                         >
-                          <EnvironmentOutlined style={{ marginTop: 4 }} />
+                          <EnvironmentOutlined />
                           <span>{project.locationFull}</span>
                         </div>
 
-                        <p
-                          style={{
-                            fontSize: 15,
-                            color: '#475569',
-                            lineHeight: 1.75,
-                            marginBottom: 20,
-                          }}
-                        >
-                          {project.overview}
-                        </p>
-
-                        <Row gutter={[24, 16]}>
+                        <Row gutter={[18, 14]} style={{ marginBottom: 18 }}>
                           <Col xs={24} sm={12}>
                             <div
                               style={{
-                                fontSize: 12,
+                                fontSize: 11.5,
                                 fontWeight: 600,
                                 letterSpacing: '0.08em',
                                 textTransform: 'uppercase',
                                 color: '#B8934A',
-                                marginBottom: 8,
+                                marginBottom: 6,
                               }}
                             >
-                              Location &amp; Connectivity
+                              Connectivity
                             </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                               {project.connectivity.map((item) => (
                                 <div
                                   key={item}
                                   style={{
                                     display: 'flex',
-                                    gap: 8,
-                                    fontSize: 13.5,
+                                    gap: 7,
+                                    fontSize: 13,
                                     color: '#1E293B',
                                   }}
                                 >
                                   <CheckCircleOutlined
-                                    style={{ color: '#5C768D', marginTop: 4, flexShrink: 0 }}
+                                    style={{ color: '#5C768D', marginTop: 3, flexShrink: 0 }}
                                   />
                                   <span>{item}</span>
                                 </div>
@@ -323,98 +285,76 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
                           <Col xs={24} sm={12}>
                             <div
                               style={{
-                                fontSize: 12,
+                                fontSize: 11.5,
                                 fontWeight: 600,
                                 letterSpacing: '0.08em',
                                 textTransform: 'uppercase',
                                 color: '#B8934A',
-                                marginBottom: 8,
+                                marginBottom: 6,
                               }}
                             >
-                              Facilities &amp; Amenities
+                              Key Amenities
                             </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <Space wrap size={5}>
                               {project.amenities.map((amenity) => (
-                                <div
+                                <Tag
                                   key={amenity}
                                   style={{
-                                    display: 'flex',
-                                    gap: 8,
-                                    fontSize: 13.5,
-                                    color: '#1E293B',
+                                    margin: 0,
+                                    backgroundColor: '#FAF9F6',
+                                    borderColor: '#E2E8F0',
+                                    color: '#334155',
+                                    fontSize: 12,
                                   }}
                                 >
-                                  <CheckCircleOutlined
-                                    style={{ color: '#B8934A', marginTop: 4, flexShrink: 0 }}
-                                  />
-                                  <span>{amenity}</span>
-                                </div>
+                                  {amenity}
+                                </Tag>
                               ))}
-                            </div>
+                            </Space>
                           </Col>
                         </Row>
 
-                        <div style={{ marginTop: 22 }}>
-                          <Space wrap size={10}>
+                        <Space wrap size={8}>
+                          <Button
+                            type="primary"
+                            icon={<WhatsAppOutlined />}
+                            href={buildWhatsAppLink(project.whatsappMessage)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              backgroundColor: '#1F6E43',
+                              borderColor: '#1F6E43',
+                            }}
+                          >
+                            Get Latest Rates
+                          </Button>
+                          <Button
+                            icon={<PhoneOutlined />}
+                            href={siteConfig.contact.primaryMobileTel}
+                          >
+                            Call
+                          </Button>
+                          {project.officialWebsite ? (
                             <Button
-                              type="primary"
-                              icon={<WhatsAppOutlined />}
-                              href={buildWhatsAppLink(project.whatsappMessage)}
+                              icon={<ExportOutlined />}
+                              href={project.officialWebsite}
                               target="_blank"
                               rel="noopener noreferrer"
-                              style={{
-                                backgroundColor: '#1F6E43',
-                                borderColor: '#1F6E43',
-                              }}
                             >
-                              Request Latest Price Sheet
+                              Official Website
                             </Button>
-                            <Button
-                              icon={<PhoneOutlined />}
-                              href={siteConfig.contact.primaryMobileTel}
-                            >
-                              Call {siteConfig.contact.primaryMobileDisplay}
-                            </Button>
-                            {project.officialWebsite ? (
-                              <Button
-                                icon={<ExportOutlined />}
-                                href={project.officialWebsite}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                Official Website
-                              </Button>
-                            ) : null}
-                          </Space>
-                        </div>
+                          ) : null}
+                        </Space>
                       </Col>
                     </Row>
 
-                    <Divider style={{ margin: '28px 0 20px', borderColor: '#E2E8F0' }} />
-
-                    {/* Payment Plan & Offerings Table */}
-                    <div style={{ marginBottom: 12 }}>
-                      <div
-                        className="zm-serif"
-                        style={{
-                          fontSize: 18,
-                          fontWeight: 600,
-                          color: '#1E293B',
-                          marginBottom: 4,
-                        }}
-                      >
-                        Offerings &amp; Payment Plan Overview
-                      </div>
-                      <div style={{ fontSize: 13.5, color: '#64748B' }}>
-                        {project.paymentPlanNote}
-                      </div>
-                    </div>
+                    <Divider style={{ margin: '22px 0 16px', borderColor: '#E2E8F0' }} />
 
                     <Table<PaymentPlanRow>
                       columns={paymentColumns}
                       dataSource={project.paymentPlanRows}
                       pagination={false}
-                      size="middle"
+                      size="small"
                       scroll={{ x: 'max-content' }}
                       bordered
                     />
@@ -426,18 +366,13 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
         </div>
       </section>
 
-      {/* Interactive Brochure & Media Drawer */}
+      {/* Brochure & Media Lightbox Drawer */}
       <Drawer
         title={
           activeProject ? (
-            <div>
-              <div className="zm-serif" style={{ fontSize: 19, color: '#1E293B' }}>
-                {activeProject.name}
-              </div>
-              <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 400 }}>
-                Brochures, Payment Plans &amp; Site Photographs
-              </div>
-            </div>
+            <span className="zm-serif" style={{ fontSize: 19, color: '#1E293B' }}>
+              {activeProject.name} — Photos &amp; Brochures
+            </span>
           ) : null
         }
         open={Boolean(activeProject)}
@@ -446,19 +381,15 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
       >
         {activeProject ? (
           <div>
-            <p style={{ fontSize: 14.5, color: '#475569', marginBottom: 20 }}>
-              {activeProject.overview}
-            </p>
-
             {activeMedia.length > 0 ? (
               <Image.PreviewGroup>
-                <Row gutter={[16, 16]}>
+                <Row gutter={[14, 14]}>
                   {activeMedia.map((item) => (
                     <Col key={item.src} xs={24} sm={12}>
                       <Card
                         size="small"
                         style={{ borderColor: '#E2E8F0' }}
-                        styles={{ body: { padding: 10 } }}
+                        styles={{ body: { padding: 8 } }}
                       >
                         <Image
                           src={item.src}
@@ -469,17 +400,13 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
                         />
                         <div
                           style={{
-                            marginTop: 8,
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            gap: 8,
+                            marginTop: 6,
+                            fontSize: 12.5,
+                            fontWeight: 500,
+                            color: '#1E293B',
                           }}
                         >
-                          <span style={{ fontSize: 13, fontWeight: 500, color: '#1E293B' }}>
-                            {item.title}
-                          </span>
-                          <Tag style={{ margin: 0, fontSize: 11 }}>{item.category}</Tag>
+                          {item.title}
                         </div>
                       </Card>
                     </Col>
@@ -488,16 +415,15 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
               </Image.PreviewGroup>
             ) : (
               <ArchitecturalPlaceholder
-                title={`${activeProject.name} Media Ready`}
-                subtitle="Drop brochure images, payment plan sheets, location maps, or site photos into this folder and they will automatically appear here with full zoom lightbox."
+                title={activeProject.name}
                 folderHint={activeProject.assetFolder}
-                height={240}
+                height={220}
               />
             )}
 
             <Divider />
 
-            <Space wrap size={12}>
+            <Space wrap size={10}>
               <Button
                 type="primary"
                 icon={<WhatsAppOutlined />}
@@ -506,13 +432,7 @@ export default function ProjectsView({ projectMediaMap }: ProjectsViewProps) {
                 rel="noopener noreferrer"
                 style={{ backgroundColor: '#1F6E43', borderColor: '#1F6E43' }}
               >
-                Request Brochure on WhatsApp
-              </Button>
-              <Button
-                icon={<PhoneOutlined />}
-                href={siteConfig.contact.primaryMobileTel}
-              >
-                Call {siteConfig.contact.primaryMobileDisplay}
+                Request on WhatsApp
               </Button>
               {activeProject.officialWebsite ? (
                 <Button

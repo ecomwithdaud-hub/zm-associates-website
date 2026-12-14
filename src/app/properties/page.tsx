@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import PropertiesView from '@/components/PropertiesView';
+import { getAllProjectMediaMap } from '@/lib/projectAssets';
 
 export const metadata: Metadata = {
   title: 'Properties',
@@ -9,5 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default function PropertiesPage() {
-  return <PropertiesView />;
+  const projectMediaMap = getAllProjectMediaMap();
+  return <PropertiesView projectMediaMap={projectMediaMap} />;
 }

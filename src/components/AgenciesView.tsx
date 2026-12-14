@@ -148,37 +148,26 @@ export default function AgenciesView() {
         style={{
           backgroundColor: '#FFFFFF',
           borderBottom: '1px solid #E2E8F0',
-          padding: '56px 0 44px',
+          padding: '40px 0 32px',
         }}
       >
         <div className="zm-container">
-          <div className="zm-overline" style={{ marginBottom: 12 }}>
+          <div className="zm-overline" style={{ marginBottom: 8 }}>
             Agencies &amp; Partners
           </div>
           <h1
             className="zm-serif"
             style={{
-              fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+              fontSize: 'clamp(1.75rem, 3vw, 2.4rem)',
               fontWeight: 600,
               color: '#1E293B',
-              margin: '0 0 14px',
-              maxWidth: 780,
+              margin: '0 0 6px',
             }}
           >
-            Official Society Links, Partner Agencies &amp; Allied Engineering
+            Official Society Links &amp; Partner Agencies
           </h1>
-          <p
-            style={{
-              fontSize: 16,
-              color: '#475569',
-              lineHeight: 1.75,
-              maxWidth: 740,
-              margin: 0,
-            }}
-          >
-            ZM Associates collaborates with established developers, housing
-            authorities, real estate platforms, and our allied architectural
-            practice to deliver verified property transactions.
+          <p style={{ fontSize: 15, color: '#64748B', margin: 0 }}>
+            Authorized bookings, developer collaborations, and allied engineering partners.
           </p>
         </div>
       </section>

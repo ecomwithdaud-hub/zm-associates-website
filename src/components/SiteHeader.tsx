@@ -3,12 +3,12 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Button, Drawer, Space } from 'antd';
+import { Button, Drawer } from 'antd';
 import {
+  CloseOutlined,
   MenuOutlined,
   PhoneOutlined,
   WhatsAppOutlined,
-  CloseOutlined,
 } from '@ant-design/icons';
 import { buildWhatsAppLink, siteConfig } from '@/data/siteConfig';
 import SocialLinksBar from '@/components/SocialLinksBar';
@@ -31,69 +31,88 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
         position: 'sticky',
         top: 0,
         zIndex: 100,
-        backgroundColor: 'rgba(255, 255, 255, 0.96)',
+        backgroundColor: 'rgba(255, 255, 255, 0.97)',
         backdropFilter: 'blur(8px)',
         borderBottom: '1px solid #E2E8F0',
       }}
     >
-      {/* Subtle Top Contact Strip (Desktop) */}
+      {/* Single-Row Top Contact & Social Bar (Desktop) */}
       <div
         className="zm-desktop-only"
         style={{
           backgroundColor: '#FAF9F6',
           borderBottom: '1px solid #E2E8F0',
-          fontSize: 12.5,
+          fontSize: 12,
           color: '#475569',
         }}
       >
         <div
           className="zm-container"
           style={{
-            height: 34,
+            height: 36,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            gap: 16,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
           }}
         >
-          <span>
-            {siteConfig.contact.officeAddress} &nbsp;•&nbsp; Allied Wing:{' '}
-            <strong style={{ color: '#1E293B', fontWeight: 500 }}>
-              {siteConfig.alliedWing.name} ({siteConfig.alliedWing.subtitle})
-            </strong>
+          <span
+            style={{
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              fontWeight: 500,
+              color: '#334155',
+            }}
+          >
+            {siteConfig.contact.officeAddress}
           </span>
-          <Space size={16}>
+
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 12,
+              flexShrink: 0,
+            }}
+          >
             <a
               href={siteConfig.contact.primaryMobileTel}
-              style={{ color: '#1E293B', fontWeight: 500 }}
+              style={{ color: '#1E293B', fontWeight: 600 }}
             >
               {siteConfig.contact.primaryMobileDisplay}
             </a>
             <span style={{ color: '#CBD5E1' }}>|</span>
             <a
               href={siteConfig.contact.secondaryMobileTel}
-              style={{ color: '#1E293B', fontWeight: 500 }}
+              style={{ color: '#1E293B', fontWeight: 600 }}
             >
               {siteConfig.contact.secondaryMobileDisplay}
             </a>
             <span style={{ color: '#CBD5E1' }}>|</span>
-            <a href={`mailto:${siteConfig.contact.email}`}>
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              style={{ color: '#475569' }}
+            >
               {siteConfig.contact.email}
             </a>
             <span style={{ color: '#CBD5E1' }}>|</span>
             <SocialLinksBar variant="compact" includeWhatsApp={false} />
-          </Space>
+          </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
+      {/* Single-Row Main Navigation Bar */}
       <div
         className="zm-container"
         style={{
-          height: 74,
+          height: 70,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: 16,
+          gap: 14,
+          whiteSpace: 'nowrap',
         }}
       >
         {/* Brand Logo */}
@@ -102,7 +121,7 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 12,
+            gap: 10,
             flexShrink: 0,
           }}
         >
@@ -110,13 +129,14 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
             <img
               src={siteConfig.brandAssets.logoPath}
               alt={siteConfig.brandName}
-              style={{ height: 46, width: 'auto', objectFit: 'contain' }}
+              style={{ height: 50, width: 'auto', objectFit: 'contain' }}
             />
           ) : (
             <div
+              className="zm-serif"
               style={{
-                width: 42,
-                height: 42,
+                width: 40,
+                height: 40,
                 borderRadius: 4,
                 border: '1.5px solid #B8934A',
                 backgroundColor: '#FAF9F6',
@@ -124,11 +144,9 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 700,
-                fontSize: 16,
-                letterSpacing: '0.06em',
+                fontSize: 15,
                 color: '#1E293B',
               }}
-              className="zm-serif"
             >
               ZM
             </div>
@@ -137,18 +155,18 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
             <div
               className="zm-serif"
               style={{
-                fontSize: 19,
+                fontSize: 18,
                 fontWeight: 600,
                 color: '#1E293B',
-                lineHeight: 1.15,
+                lineHeight: 1.1,
               }}
             >
               {siteConfig.brandName}
             </div>
             <div
               style={{
-                fontSize: 11,
-                letterSpacing: '0.08em',
+                fontSize: 10.5,
+                letterSpacing: '0.09em',
                 textTransform: 'uppercase',
                 color: '#64748B',
                 marginTop: 2,
@@ -159,13 +177,14 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
           </div>
         </Link>
 
-        {/* Desktop Links */}
+        {/* Desktop Links (One Clean Row) */}
         <nav
           aria-label="Primary Navigation"
           className="zm-desktop-only"
           style={{
             alignItems: 'center',
-            gap: 24,
+            gap: 20,
+            flexShrink: 0,
           }}
         >
           {siteConfig.navigation.map((item) => {
@@ -178,6 +197,7 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={`zm-nav-link ${isActive ? 'zm-nav-link-active' : ''}`}
+                style={{ fontSize: 13.5 }}
               >
                 {item.label}
               </Link>
@@ -186,20 +206,32 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="zm-desktop-only" style={{ gap: 10, alignItems: 'center' }}>
+        <div
+          className="zm-desktop-only"
+          style={{ gap: 8, alignItems: 'center', flexShrink: 0 }}
+        >
           <Button
+            size="middle"
             icon={<PhoneOutlined />}
             href={siteConfig.contact.primaryMobileTel}
+            style={{ height: 36, paddingInline: 14, fontSize: 13.5 }}
           >
             Call
           </Button>
           <Button
+            size="middle"
             type="primary"
             icon={<WhatsAppOutlined />}
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ backgroundColor: '#1F6E43', borderColor: '#1F6E43' }}
+            style={{
+              height: 36,
+              paddingInline: 14,
+              fontSize: 13.5,
+              backgroundColor: '#1F6E43',
+              borderColor: '#1F6E43',
+            }}
           >
             WhatsApp
           </Button>
@@ -275,9 +307,6 @@ export default function SiteHeader({ hasLogo }: SiteHeaderProps) {
             gap: 10,
           }}
         >
-          <div style={{ fontSize: 12, color: '#64748B', marginBottom: 4 }}>
-            Direct Consultation — {siteConfig.chiefExecutive.name}
-          </div>
           <Button
             block
             icon={<PhoneOutlined />}

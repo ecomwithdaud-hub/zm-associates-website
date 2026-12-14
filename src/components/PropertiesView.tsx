@@ -15,12 +15,12 @@ import {
   Tag,
 } from 'antd';
 import {
-  CheckCircleOutlined,
   EnvironmentOutlined,
   ReloadOutlined,
   SearchOutlined,
   WhatsAppOutlined,
 } from '@ant-design/icons';
+import ArchitecturalPlaceholder from '@/components/ArchitecturalPlaceholder';
 import {
   categoryOptions,
   properties,
@@ -30,9 +30,14 @@ import {
   type PropertyCategory,
   type SocietyName,
 } from '@/data/properties';
+import type { ProjectMediaItem, ProjectSlug } from '@/data/projects';
 import { buildWhatsAppLink } from '@/data/siteConfig';
 
-export default function PropertiesView() {
+interface PropertiesViewProps {
+  projectMediaMap: Record<ProjectSlug, ProjectMediaItem[]>;
+}
+
+export default function PropertiesView({ projectMediaMap }: PropertiesViewProps) {
   const [society, setSociety] = useState<'All' | SocietyName>('All');
   const [category, setCategory] = useState<'All' | PropertyCategory>('All');
   const [size, setSize] = useState<'All' | PlotSize>('All');
@@ -46,7 +51,7 @@ export default function PropertiesView() {
       if (size !== 'All' && item.size !== size) return false;
       if (q) {
         const haystack =
-          `${item.title} ${item.society} ${item.location} ${item.category} ${item.size} ${item.description}`.toLowerCase();
+          `${item.title} ${item.society} ${item.location} ${item.category} ${item.size}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
@@ -62,57 +67,43 @@ export default function PropertiesView() {
 
   return (
     <div>
-      {/* Page Header */}
+      {/* Compact Header */}
       <section
         style={{
           backgroundColor: '#FFFFFF',
           borderBottom: '1px solid #E2E8F0',
-          padding: '56px 0 40px',
+          padding: '40px 0 32px',
         }}
       >
         <div className="zm-container">
-          <div className="zm-overline" style={{ marginBottom: 12 }}>
+          <div className="zm-overline" style={{ marginBottom: 8 }}>
             Verified Inventory
           </div>
           <h1
             className="zm-serif"
             style={{
-              fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
+              fontSize: 'clamp(1.75rem, 3vw, 2.4rem)',
               fontWeight: 600,
               color: '#1E293B',
-              margin: '0 0 14px',
+              margin: '0 0 6px',
             }}
           >
-            Available Plots, Files &amp; Designer Villas
+            Plots, Files &amp; Designer Villas
           </h1>
-          <p
-            style={{
-              fontSize: 16,
-              color: '#475569',
-              lineHeight: 1.75,
-              maxWidth: 720,
-              margin: 0,
-            }}
-          >
-            Filter active residential plots, commercial plots, plot files, and
-            villas across DHA Lahore, MGH Pakistan, Nova Homes, and Inmol Housing
-            Society. Click any listing to request current pricing directly on
-            WhatsApp.
+          <p style={{ fontSize: 15, color: '#64748B', margin: 0 }}>
+            Filter by society, category, or size — tap WhatsApp for today&apos;s rate.
           </p>
         </div>
       </section>
 
-      {/* Filter Bar & Grid */}
-      <section className="zm-section zm-surface-alabaster">
+      {/* Filter Bar & Visual Listing Cards */}
+      <section className="zm-section-compact zm-surface-alabaster">
         <div className="zm-container">
           <Card
-            style={{
-              borderColor: '#E2E8F0',
-              marginBottom: 28,
-            }}
-            styles={{ body: { padding: 20 } }}
+            style={{ borderColor: '#E2E8F0', marginBottom: 24 }}
+            styles={{ body: { padding: 16 } }}
           >
-            <Row gutter={[16, 16]} align="middle">
+            <Row gutter={[12, 12]} align="middle">
               <Col xs={24}>
                 <div style={{ overflowX: 'auto', paddingBottom: 2 }}>
                   <Segmented
@@ -127,7 +118,7 @@ export default function PropertiesView() {
                 <Input
                   allowClear
                   prefix={<SearchOutlined style={{ color: '#94A3B8' }} />}
-                  placeholder="Search by keyword, location, or villa..."
+                  placeholder="Search plots, villas, locations..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                 />
@@ -151,18 +142,14 @@ export default function PropertiesView() {
                   value={size}
                   onChange={(val) => setSize(val)}
                   options={[
-                    { value: 'All', label: 'All Plot Sizes' },
+                    { value: 'All', label: 'All Sizes' },
                     ...sizeOptions.map((s) => ({ value: s, label: s })),
                   ]}
                 />
               </Col>
 
               <Col xs={24} sm={12} md={4}>
-                <Button
-                  block
-                  icon={<ReloadOutlined />}
-                  onClick={resetFilters}
-                >
+                <Button block icon={<ReloadOutlined />} onClick={resetFilters}>
                   Reset
                 </Button>
               </Col>
@@ -171,178 +158,162 @@ export default function PropertiesView() {
 
           <div
             style={{
-              marginBottom: 18,
+              marginBottom: 16,
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
               gap: 10,
-              fontSize: 14,
+              fontSize: 13.5,
               color: '#475569',
             }}
           >
             <span>
-              Showing <strong style={{ color: '#1E293B' }}>{filteredProperties.length}</strong>{' '}
-              {filteredProperties.length === 1 ? 'listing' : 'listings'}
+              <strong style={{ color: '#1E293B' }}>{filteredProperties.length}</strong>{' '}
+              properties available
             </span>
             <Link href="/projects" style={{ color: '#5C768D', fontWeight: 500 }}>
-              View Society Payment Plans &amp; Brochures →
+              View Payment Plans &amp; Brochures →
             </Link>
           </div>
 
           {filteredProperties.length === 0 ? (
-            <Card style={{ borderColor: '#E2E8F0', padding: '32px 0' }}>
-              <Empty
-                description="No properties match your current filters."
-              >
+            <Card style={{ borderColor: '#E2E8F0', padding: '28px 0' }}>
+              <Empty description="No properties match your filters.">
                 <Button type="primary" onClick={resetFilters}>
-                  Show All Properties
+                  Show All
                 </Button>
               </Empty>
             </Card>
           ) : (
-            <Row gutter={[24, 24]}>
-              {filteredProperties.map((item) => {
+            <Row gutter={[20, 20]}>
+              {filteredProperties.map((item, idx) => {
                 const whatsappHref = buildWhatsAppLink(
-                  `Assalam-o-Alaikum ZM Associates, I would like current price and availability details for: ${item.title} (${item.society}, ${item.size}).`,
+                  `Assalam-o-Alaikum ZM Associates, please share current rate & availability for: ${item.title} (${item.society}, ${item.size}).`,
                 );
+                const mediaPool = projectMediaMap[item.projectSlug] || [];
+                const thumbSrc =
+                  mediaPool.length > 0
+                    ? mediaPool[idx % mediaPool.length].src
+                    : undefined;
 
                 return (
-                  <Col key={item.id} xs={24} md={12} lg={8}>
+                  <Col key={item.id} xs={24} sm={12} lg={8}>
                     <Card
                       className="zm-card-hover"
                       style={{
                         height: '100%',
                         borderColor: '#E2E8F0',
-                        display: 'flex',
-                        flexDirection: 'column',
+                        overflow: 'hidden',
                       }}
-                      styles={{
-                        body: {
-                          padding: 22,
-                          display: 'flex',
-                          flexDirection: 'column',
-                          height: '100%',
-                        },
-                      }}
+                      styles={{ body: { padding: 0 } }}
                     >
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          gap: 8,
-                          marginBottom: 12,
-                        }}
-                      >
+                      <div style={{ position: 'relative' }}>
+                        {thumbSrc ? (
+                          <img
+                            src={thumbSrc}
+                            alt={item.title}
+                            style={{
+                              width: '100%',
+                              height: 180,
+                              objectFit: 'cover',
+                              display: 'block',
+                            }}
+                          />
+                        ) : (
+                          <ArchitecturalPlaceholder
+                            title={item.society}
+                            subtitle={`${item.size} • ${item.category}`}
+                            height={180}
+                          />
+                        )}
                         <Tag
                           style={{
+                            position: 'absolute',
+                            top: 10,
+                            left: 10,
                             margin: 0,
-                            backgroundColor: '#FAF9F6',
+                            backgroundColor: 'rgba(255, 255, 255, 0.94)',
                             borderColor: '#E2E8F0',
                             color: '#1E293B',
-                            fontWeight: 500,
+                            fontWeight: 600,
                           }}
                         >
                           {item.society}
                         </Tag>
                         <Tag
                           style={{
+                            position: 'absolute',
+                            top: 10,
+                            right: 10,
                             margin: 0,
                             backgroundColor: '#F7F1E3',
                             borderColor: '#E6D8B8',
                             color: '#8A6B2D',
-                            fontWeight: 500,
+                            fontWeight: 600,
                           }}
                         >
                           {item.statusTag}
                         </Tag>
                       </div>
 
-                      <h2
-                        className="zm-serif"
-                        style={{
-                          fontSize: 19,
-                          fontWeight: 600,
-                          color: '#1E293B',
-                          margin: '0 0 8px',
-                          lineHeight: 1.35,
-                        }}
-                      >
-                        {item.title}
-                      </h2>
+                      <div style={{ padding: 18 }}>
+                        <h2
+                          className="zm-serif"
+                          style={{
+                            fontSize: 17.5,
+                            fontWeight: 600,
+                            color: '#1E293B',
+                            margin: '0 0 6px',
+                            lineHeight: 1.3,
+                          }}
+                        >
+                          {item.title}
+                        </h2>
 
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'flex-start',
-                          gap: 6,
-                          fontSize: 13,
-                          color: '#5C768D',
-                          marginBottom: 12,
-                        }}
-                      >
-                        <EnvironmentOutlined style={{ marginTop: 3, flexShrink: 0 }} />
-                        <span>{item.location}</span>
-                      </div>
-
-                      <Space wrap size={6} style={{ marginBottom: 12 }}>
-                        <Tag style={{ margin: 0 }}>{item.category}</Tag>
-                        <Tag style={{ margin: 0 }}>{item.size}</Tag>
-                        <Tag style={{ margin: 0 }}>{item.paymentType}</Tag>
-                      </Space>
-
-                      <p
-                        style={{
-                          fontSize: 14,
-                          color: '#475569',
-                          lineHeight: 1.65,
-                          margin: '0 0 14px',
-                        }}
-                      >
-                        {item.description}
-                      </p>
-
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: 5,
-                          marginBottom: 18,
-                          flex: 1,
-                        }}
-                      >
-                        {item.highlights.map((h) => (
-                          <div
-                            key={h}
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 6,
+                            fontSize: 12.5,
+                            color: '#5C768D',
+                            marginBottom: 10,
+                          }}
+                        >
+                          <EnvironmentOutlined />
+                          <span
                             style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 7,
-                              fontSize: 13,
-                              color: '#1E293B',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              whiteSpace: 'nowrap',
                             }}
                           >
-                            <CheckCircleOutlined style={{ color: '#B8934A', fontSize: 12 }} />
-                            <span>{h}</span>
-                          </div>
-                        ))}
-                      </div>
+                            {item.location}
+                          </span>
+                        </div>
 
-                      <Button
-                        block
-                        type="primary"
-                        icon={<WhatsAppOutlined />}
-                        href={whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          backgroundColor: '#1F6E43',
-                          borderColor: '#1F6E43',
-                        }}
-                      >
-                        Inquire on WhatsApp
-                      </Button>
+                        <Space wrap size={5} style={{ marginBottom: 14 }}>
+                          <Tag style={{ margin: 0, fontSize: 11.5 }}>{item.category}</Tag>
+                          <Tag style={{ margin: 0, fontSize: 11.5 }}>{item.size}</Tag>
+                          <Tag style={{ margin: 0, fontSize: 11.5 }}>{item.paymentType}</Tag>
+                        </Space>
+
+                        <Button
+                          block
+                          type="primary"
+                          icon={<WhatsAppOutlined />}
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            backgroundColor: '#1F6E43',
+                            borderColor: '#1F6E43',
+                          }}
+                        >
+                          Inquire on WhatsApp
+                        </Button>
+                      </div>
                     </Card>
                   </Col>
                 );

@@ -39,7 +39,7 @@ export const siteConfig = {
     landlineDisplay: '042-35731364-6',
     landlineTel: 'tel:+924235731364',
     faxDisplay: '042-35720561',
-    email: 'muhandas@wol.net.pk',
+    email: 'younas52414@gmail.com',
     officeAddress: '1st Floor, 126-H, Commercial, D.H.A., Lahore, Pakistan',
     officeHours: 'Monday – Saturday, 10:00 AM – 7:00 PM (PKT)',
     googleMapsEmbedUrl:
