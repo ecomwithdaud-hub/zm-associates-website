@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Exclude oversized raw camera .MOV videos (>100MB GitHub limit)
+*.MOV
+*.mov
+
